@@ -1,0 +1,120 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:MyAvaloniaApp.ViewModels"
+    xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+    mc:Ignorable="d"
+    x:Class="MyAvaloniaApp.Views.MainView"
+    x:DataType="vm:MainViewModel">
+
+    <Grid Margin="10"
+          ColumnDefinitions="2*,1*"
+          RowDefinitions="Auto,*,Auto">
+
+        <!-- Форма -->
+
+        <StackPanel Grid.Row="0"
+                    Grid.ColumnSpan="2"
+                    Spacing="5">
+
+            <TextBox Watermark="Поиск по названию игры"
+                     Text="{Binding SearchText}" />
+
+            <TextBox Watermark="Название игры"
+                     Text="{Binding GameName}" />
+
+            <DatePicker SelectedDate="{Binding SessionDate}" />
+
+            <TextBox Watermark="Место проведения"
+                     Text="{Binding Location}" />
+
+            <TextBox Watermark="Игроки"
+                     Height="80"
+                     AcceptsReturn="True"
+                     Text="{Binding Players}" />
+
+            <TextBox Watermark="Заметки"
+                     Height="100"
+                     AcceptsReturn="True"
+                     Text="{Binding Notes}" />
+
+        </StackPanel>
+
+        <!-- Таблица -->
+
+        <dg:DataGrid Grid.Row="1"
+                     Grid.Column="0"
+                     Margin="0,10,10,10"
+                     ItemsSource="{Binding Sessions}"
+                     SelectedItem="{Binding SelectedSession}"
+                     AutoGenerateColumns="False">
+
+            <dg:DataGrid.Columns>
+
+                <dg:DataGridTextColumn Header="Игра"
+                                       Binding="{Binding GameName}" />
+
+                <dg:DataGridTextColumn Header="Дата"
+                                       Binding="{Binding SessionDate}" />
+
+                <dg:DataGridTextColumn Header="Место"
+                                       Binding="{Binding Location}" />
+
+            </dg:DataGrid.Columns>
+
+        </dg:DataGrid>
+
+        <!-- Просмотр выбранной записи -->
+
+        <GroupBox Grid.Row="1"
+                  Grid.Column="1"
+                  Header="Информация о сессии"
+                  Margin="0,10,0,10">
+
+            <StackPanel Margin="10"
+                        Spacing="8">
+
+                <TextBlock Text="Игра:" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedSession.GameName}" />
+
+                <TextBlock Text="Дата:" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedSession.SessionDate}" />
+
+                <TextBlock Text="Место:" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedSession.Location}" />
+
+                <TextBlock Text="Игроки:" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedSession.Players}"
+                           TextWrapping="Wrap"/>
+
+                <TextBlock Text="Заметки:" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedSession.Notes}"
+                           TextWrapping="Wrap"/>
+
+            </StackPanel>
+
+        </GroupBox>
+
+        <!-- Кнопки -->
+
+        <StackPanel Grid.Row="2"
+                    Grid.ColumnSpan="2"
+                    Orientation="Horizontal"
+                    Spacing="10">
+
+            <Button Content="Добавить"
+                    Command="{Binding AddSessionCommand}" />
+
+            <Button Content="Изменить"
+                    Command="{Binding UpdateSessionCommand}" />
+
+            <Button Content="Удалить"
+                    Command="{Binding DeleteSessionCommand}" />
+
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

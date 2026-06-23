@@ -1,0 +1,12 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="using:MyAvaloniaApp.Views"
+    x:Class="MyAvaloniaApp.Views.MainWindow"
+    Title="Каталог сессий настольных игр"
+    Width="1200"
+    Height="800">
+
+    <views:MainView/>
+
+</Window>
